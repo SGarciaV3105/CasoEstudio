@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Agregar Sala</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+</head>
+<body>
+
+<div class="container mt-4">
+    <h2>Registrar Nueva Sala</h2>
+
+    <form th:action="@{/salas/guardar}" th:object="${sala}" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" th:field="*{nombre}" class="form-control">
+            <div class="text-danger" th:if="${#fields.hasErrors('nombre')}"
+                 th:errors="*{nombre}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Capacidad</label>
+            <input type="number" th:field="*{capacidad}" class="form-control">
+            <div class="text-danger" th:if="${#fields.hasErrors('capacidad')}"
+                 th:errors="*{capacidad}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a th:href="@{/salas/listar}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+
+<script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
